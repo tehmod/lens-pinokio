@@ -13,6 +13,8 @@ So far this launcher has only been tested on:
 - CUDA 12.8 PyTorch wheels
 - Pinokio's `ai` bundle with Python 3.12
 
+Windows support is best-effort and currently untested. The installer uses the same CUDA 12.8 PyTorch wheels on Linux and Windows, prints a CUDA self-test after dependency installation, and treats `hf_transfer` as an optional accelerator so Windows installs can continue with standard Hugging Face downloads if that package is unavailable.
+
 The default demo profile is meant to be kind to a GeForce RTX 5090: `microsoft/Lens-Turbo`, `1024`, `1:1`, `4` steps, CFG `1.0`, `bfloat16`, and CPU offload enabled. The full Lens checkpoint and 1440px buckets are still available from the web UI and API.
 
 This launcher installs the CUDA 12.8 PyTorch wheels so the 5090's `sm_120` capability is supported. Upstream documents CUDA 12.6 as a tested environment for A100/V100-era GPUs, but that build warns on the 5090.
@@ -47,6 +49,8 @@ Contributions are welcome, especially reports and fixes for:
 - lower-VRAM profiles
 - better model download/progress reporting
 - cleaner defaults for Lens, Lens-Turbo, and Lens-Base
+
+Windows reports are especially useful. Please include the install log, PyTorch version, whether CUDA is available, and the GPU name printed by the installer self-test.
 
 ## HTTP API
 

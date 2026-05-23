@@ -19,7 +19,6 @@ module.exports = async (kernel) => {
           conda: "env",
           path: "app",
           env: {
-            HF_HUB_ENABLE_HF_TRANSFER: "1",
             PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True",
             TOKENIZERS_PARALLELISM: "false"
           },

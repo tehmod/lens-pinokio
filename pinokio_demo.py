@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import importlib.util
 import json
 import mimetypes
 import os
@@ -159,6 +160,13 @@ def cache_dir_for_repo(repo_id: str) -> Path:
     return hf_home / "hub" / ("models--" + repo_id.replace("/", "--"))
 
 
+def hf_transfer_available() -> bool:
+    try:
+        return importlib.util.find_spec("hf_transfer") is not None
+    except (ImportError, ValueError):
+        return False
+
+
 def directory_size(path: Path) -> int:
     total = 0
     seen: set[tuple[int, int] | str] = set()
@@ -271,7 +279,10 @@ def start_generation_job(payload: dict[str, Any]) -> dict[str, Any]:
 
 def run_generation_worker(job_id: str, payload: dict[str, Any], out_dir: Path, cmd: list[str]) -> None:
     env = os.environ.copy()
-    env.setdefault("HF_HUB_ENABLE_HF_TRANSFER", "1")
+    if hf_transfer_available():
+        env.setdefault("HF_HUB_ENABLE_HF_TRANSFER", "1")
+    else:
+        env.pop("HF_HUB_ENABLE_HF_TRANSFER", None)
     env.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "0")
     env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     env.setdefault("PYTHONUNBUFFERED", "1")
