@@ -1,0 +1,21 @@
+{
+  "title": "Lens",
+  "description": "Unofficial Pinokio launcher for Microsoft Lens text-to-image inference. Tested on Linux with an RTX 5090.",
+  "icon": "icon.svg",
+  "links": [{
+    "title": "Project",
+    "links": [{
+      "title": "Launcher",
+      "value": "https://github.com/tehmod/lens-pinokio"
+    }, {
+      "title": "GitHub",
+      "value": "https://github.com/microsoft/Lens"
+    }, {
+      "title": "Hugging Face",
+      "value": "https://huggingface.co/microsoft/Lens"
+    }, {
+      "title": "Paper",
+      "value": "https://arxiv.org/abs/2605.21573"
+    }]
+  }]
+}

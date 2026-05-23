@@ -1,0 +1,20 @@
+app/
+cache/
+outputs/
+logs/
+env/
+__pycache__/
+*.py[cod]
+
+.DS_Store
+
+# Pinokio/agent workspace files generated locally.
+.clinerules
+.cursorrules
+.geminiignore
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+ENVIRONMENT
+GEMINI.md
+QWEN.md

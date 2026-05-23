@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Lens">
+  <rect width="256" height="256" rx="48" fill="#141718"/>
+  <circle cx="128" cy="128" r="78" fill="#f2f4f3"/>
+  <circle cx="128" cy="128" r="53" fill="#2d6cdf"/>
+  <circle cx="128" cy="128" r="28" fill="#101820"/>
+  <circle cx="153" cy="101" r="14" fill="#f7c948"/>
+  <path d="M45 182c33 25 80 30 119 10 18-9 33-23 44-40" fill="none" stroke="#2ec4b6" stroke-width="16" stroke-linecap="round"/>
+</svg>
